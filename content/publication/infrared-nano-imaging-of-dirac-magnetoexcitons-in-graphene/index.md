@@ -1,36 +1,36 @@
 ---
-title: Infrared nano-imaging of Dirac magnetoexcitons in graphene
+title: "Infrared nano-imaging of Dirac magnetoexcitons in graphene"
 publication_types:
   - "2"
 authors:
-  - Michael Dapolito
-  - Makoto Tsuneto
-  - Wenjun Zheng
-  - Lukas Wehmeier
-  - Suheng Xu
-  - Xinzhong Chen
-  - Jiacheng Sun
-  - Zengyi Du
-  - Yinming Shao
-  - Ran Jing
-  - Shuai Zhang
-  - Adrien Bercher
-  - Yinan Dong
-  - Dorri Halbertal
-  - Vibhu Ravindran
-  - Zijian Zhou
-  - Mila Petrovic
-  - Adrian Gozar
-  - G. L. Carr
-  - Qiang Li
-  - Alexey B. Kuzmenko
-  - Michael M. Fogler
-  - D. N. Basov
-  - Xu Du
-  - Mengkun Liu
-doi: https://doi.org/10.1038/s41565-023-01488-y
-publication: Nature nanotechnology
-publication_short: Nat. nano
+  - "Michael Dapolito"
+  - "Makoto Tsuneto"
+  - "Wenjun Zheng"
+  - "Lukas Wehmeier"
+  - "Suheng Xu"
+  - "Xinzhong Chen"
+  - "Jiacheng Sun"
+  - "Zengyi Du"
+  - "Yinming Shao"
+  - "Ran Jing"
+  - "Shuai Zhang"
+  - "Adrien Bercher"
+  - "Yinan Dong"
+  - "Dorri Halbertal"
+  - "Vibhu Ravindran"
+  - "Zijian Zhou"
+  - "Mila Petrovic"
+  - "Adrian Gozar"
+  - "G. L. Carr"
+  - "Qiang Li"
+  - "Alexey B. Kuzmenko"
+  - "Michael M. Fogler"
+  - "D. N. Basov"
+  - "Xu Du"
+  - "Mengkun Liu"
+doi: "10.1038/s41565-023-01488-y"
+publication: "Nature Nanotechnology"
+publication_short: ""
 abstract: Magnetic fields can have profound effects on the motion of electrons
   in quantum materials. Two-dimensional electron systems subject to strong
   magnetic fields are expected to exhibit quantized Hall conductivity, chiral
@@ -55,5 +55,13 @@ image:
   filename: featured.png
   focal_point: Smart
   preview_only: false
-date: 2023-08-22T04:35:45.706Z
+date: "2023-12-01"
+
+summary: "Cryogenic infrared nanoimaging resolves propagating magnetoexciton polaritons and their field-tunable dispersion in near-charge-neutral graphene."
+topic: "magneto"
+display_title: "Seeing Dirac magnetoexcitons propagate"
+question: "Can a microscope resolve propagating magnetoexcitons in near-neutral graphene?"
+figure_caption: "A cryogenic near-field probe couples infrared light into magnetized graphene."
+volume: "18"
+pages: "1409-1415"
 ---

@@ -1,25 +1,25 @@
 ---
-title: Phase-resolved terahertz nanoimaging of  WTe2 microcrystals
+title: "Phase-resolved terahertz nanoimaging of WTe₂ microcrystals"
 publication_types:
   - "2"
 authors:
-  - Ran Jing
-  - Rocco A Vitalone
-  - Suheng Xu
-  - Chiu Fan Bowen Lo
-  - Zaiyao Fei
-  - Elliott Runburg
-  - Yinming Shao
-  - Xinzhong Chen
-  - Fabian Mooshammer
-  - Alexander S Mcleod
-  - Mengkun Liu
-  - Michael M Fogler
-  - David H Cobden
-  - Xiaodong Xu
-  - DN Basov
-doi: https://doi.org/10.1103/PhysRevB.107.155413
-publication: Physical Review B
+  - "Ran Jing"
+  - "Rocco A. Vitalone"
+  - "Suheng Xu"
+  - "Chiu Fan Bowen Lo"
+  - "Zaiyao Fei"
+  - "Elliott Runburg"
+  - "Yinming Shao"
+  - "Xinzhong Chen"
+  - "Fabian Mooshammer"
+  - "Alexander S. Mcleod"
+  - "Mengkun Liu"
+  - "Michael M. Fogler"
+  - "David H. Cobden"
+  - "Xiaodong Xu"
+  - "D. N. Basov"
+doi: "10.1103/PhysRevB.107.155413"
+publication: "Physical Review B"
 abstract: We resolved both the Amplitude and phase signal on a WTe2
   microcrystals using terahertz SNOM that utilizing broadband pulse sources.
 draft: false
@@ -28,7 +28,16 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2023-04-21T23:04:37.949Z
+date: "2023-04-10"
+
+summary: "Phase contrast reveals subtle plasmonic features in thin WTe₂ crystals and helps trace how the response varies with thickness and temperature."
+topic: "other"
+display_title: "Amplitude and phase imaging of WTe₂"
+question: "What does optical phase reveal about plasmons in a thin WTe₂ crystal?"
+figure_caption: "The amplitude and phase signals give complementary views of the plasmon response."
+volume: "107"
+pages: "155413"
+group: "Quantum materials"
 ---
 The terahertz (THz) electrodynamics of few-layer 
 W

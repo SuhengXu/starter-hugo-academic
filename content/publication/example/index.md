@@ -21,24 +21,25 @@ url_pdf: ""
 publication_types:
   - "2"
 authors:
-  - Ziheng Yao
-  - Suheng Xu
-  - Debo Hu
-  - Xinzhong Chen
-  - Qing Dai
-  - Mengkun Liu
+  - "Ziheng Yao"
+  - "Suheng Xu"
+  - "Debo Hu"
+  - "Xinzhong Chen"
+  - "Qing Dai"
+  - "Mengkun Liu"
 author_notes:
   - Equal contribution
   - Equal contribution
-publication: Advanced Optical Materials(2020)
-summary: ""
+  - Equal contribution
+publication: "Advanced Optical Materials"
+summary: "This review follows how a sharp tip launches and detects polaritons, and how ultrafast excitation reveals their motion and decay."
 url_dataset: ""
 url_project: ""
 publication_short: ""
 url_source: ""
 url_video: ""
-title: Nanoimaging and Nanospectroscopy of Polaritons with Time Resolved s-SNOM
-doi: https://doi.org/10.1002/adom.201901042
+title: "Nanoimaging and Nanospectroscopy of Polaritons with Time Resolved s-SNOM"
+doi: "10.1002/adom.201901042"
 featured: true
 tags:
   - Polaritonics
@@ -49,19 +50,18 @@ image:
   focal_point: ""
   preview_only: false
   filename: featured.png
-date: 2021-04-21T20:35:50.208Z
+date: "2020-03-01"
 url_slides: ""
 publishDate: 2017-01-01T00:00:00.000Z
 url_poster: ""
 url_code: ""
+topic: "reviews"
+display_title: "Polaritons through a time-resolved near-field microscope"
+question: "How can a near-field microscope follow the motion of polaritons?"
+figure_caption: "Time-resolved near-field microscopy uses a sharp tip to couple light to a polariton."
+volume: "8"
+pages: "1901042"
+contribution: "Ziheng Yao, Debo Hu and I contributed equally to this review."
+also_topics: ["spacetime"]
+reading_note: "Start here if you want to understand how a near-field measurement becomes a movie of a propagating wave."
 ---
-
-{{% callout note %}}
-Click the *Cite* button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the *Slides* button to check out the example.
-{{% /callout %}}
-
-Supplementary notes can be added here, including [code, math, and images](https://wowchemy.com/docs/writing-markdown-latex/).

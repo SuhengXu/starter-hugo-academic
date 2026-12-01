@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}Suheng Xu · Experimental condensed-matter physics{{ else }}{{ .Title }} · Suheng Xu{{ end }}</title>
+  {{ $description := .Params.summary | default site.Params.description }}
+  <meta name="description" content="{{ $description | plainify }}">
+  <meta property="og:title" content="{{ if .IsHome }}Suheng Xu · Imaging quantum matter in space and time{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $description | plainify }}">
+  <meta property="og:type" content="{{ if eq .Type "publication" }}article{{ else }}website{{ end }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{ with .OutputFormats.Get "RSS" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
+  {{ with resources.Get "media/icon.png" }}<link rel="icon" href="{{ .RelPermalink }}">{{ end }}
+  {{ $style := resources.Get "css/portfolio.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  {{ $script := resources.Get "js/portfolio.js" | minify | fingerprint }}<script defer src="{{ $script.RelPermalink }}"></script>
+  {{ with .Resources.GetMatch "*eatured*" }}{{ $preview := .Resize "900x jpg q85" }}<meta property="og:image" content="{{ $preview.Permalink }}">{{ end }}
+  {{ block "metadata" . }}{{ end }}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap mast-inner">
+  <a class="wordmark" href="{{ site.Home.RelPermalink }}">{{ with (site.GetPage "/authors/admin").Resources.GetMatch "avatar*" }}{{ $img := .Fill "84x84 Center webp" }}<img src="{{ $img.RelPermalink }}" width="38" height="38" alt="">{{ end }}Suheng Xu</a>
+  <nav aria-label="Main navigation">{{ range site.Menus.main }}<a href="{{ .URL | relURL }}"{{ if or (and (eq .Name "Research") (or $.IsHome (eq $.Section "research"))) (eq (strings.TrimSuffix "/" .URL) (printf "/%s" $.Section)) (and (eq .Name "About") (eq $.Type "about")) }} aria-current="{{ if $.IsHome }}location{{ else }}page{{ end }}"{{ end }}>{{ .Name }}</a>{{ end }}<a class="contact-nav" href="{{ "about/#message" | relURL }}">Contact</a></nav>
+</div></header>
+<main id="main" class="wrap">{{ block "main" . }}{{ end }}</main>
+{{ $profile := site.GetPage "/authors/admin" }}
+<footer id="contact" class="wrap footer"><span>Suheng Xu <span aria-hidden="true">/</span> Columbia Physics</span><div><button type="button" class="theme-button" hidden>Dark mode</button><a href="mailto:{{ $profile.Params.email }}">Email</a>{{ range $profile.Params.social }}{{ if eq .icon "google-scholar" }}<a href="{{ .link }}">Google Scholar ↗</a>{{ end }}{{ end }}</div></footer>
+</body></html>

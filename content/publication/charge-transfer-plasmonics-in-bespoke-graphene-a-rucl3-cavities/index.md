@@ -1,27 +1,27 @@
 ---
-title: Charge Transfer Plasmonics in Bespoke Graphene/a-RuCl3 Cavities
+title: "Charge Transfer Plasmonics in Bespoke Graphene/α-RuCl₃ Cavities"
 publication_types:
   - "2"
 authors:
-  - Rocco A. Vitalone
-  - Bjarke S. Jessen
-  - Ran Jing
-  - Daniel J. Rizzo
-  - Suheng Xu
-  - Valerie Hsieh
-  - Matthew Cothrine
-  - David G. Mandrus
-  - Lukas Wehmeier
-  - G. Lawrence Carr
-  - Valentina Bisogni
-  - Cory R. Dean
-  - James C. Hone
-  - Mengkun Liu
-  - Michael I. Weinstein
-  - Michael M. Fogler
-  - D. N. Basov
-doi: https://pubs.acs.org/doi/10.1021/acsnano.4c08441
-publication: ACS Nano
+  - "Rocco A. Vitalone"
+  - "Bjarke S Jessen"
+  - "Ran Jing"
+  - "Daniel J. Rizzo"
+  - "Suheng Xu"
+  - "Valerie Hsieh"
+  - "Matthew Cothrine"
+  - "David G. Mandrus"
+  - "Lukas Wehmeier"
+  - "G. Lawrence Carr"
+  - "Valentina Bisogni"
+  - "Cory R. Dean"
+  - "James C. Hone"
+  - "Mengkun Liu"
+  - "Michael I. Weinstein"
+  - "Michael M. Fogler"
+  - "D. N. Basov"
+doi: "10.1021/acsnano.4c08441"
+publication: "ACS Nano"
 abstract: Surface plasmon polaritons (SPPs) provide a window into the
   nano-optical, electrodynamic response of their host material and its
   dielectric environment. Graphene/α-RuCl3 serves as an ideal model system for
@@ -46,5 +46,14 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2024-10-26T02:37:22.828Z
+date: "2024-10-29"
+
+summary: "Cryogenic terahertz images of graphene/α-RuCl₃ cavities yield the wavelength and scattering rate of heavily damped plasmons."
+topic: "other"
+display_title: "Charge-transfer plasmons in patterned cavities"
+question: "How can long-wavelength, strongly damped plasmons be measured in heavily doped graphene?"
+figure_caption: "A terahertz probe measures plasmons in a patterned graphene cavity on α-RuCl₃."
+volume: "18"
+pages: "29648-29657"
+group: "Polariton optics and interfaces"
 ---

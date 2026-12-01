@@ -1,0 +1,18 @@
+{{ $page := .page }}{{ $exhibit := index site.Data.exhibits $page.Params.exhibit }}
+<figure class="viewer viewer-{{ $page.Params.exhibit }}{{ if .home }} hero-figure{{ end }}" data-viewer>
+  <div class="viewer-head"><strong>{{ $exhibit.title }}</strong><span>{{ $exhibit.label }}</span></div>
+  {{ range $index, $frame := $exhibit.frames }}
+  <div class="frame" data-frame="{{ $index }}"{{ if $index }} hidden{{ end }}>
+    <div class="frame-images{{ if gt (len $frame.images) 1 }} multi{{ end }}">
+      {{ range $frame.images }}{{ $image := $page.Resources.GetMatch (printf "panels/%s" .file) }}
+      {{ if not $image }}{{ errorf "Missing panel %s in %s" .file $page.File.Path }}{{ end }}
+      <div class="panel">{{ with .label }}<span>{{ . }}</span>{{ end }}<div class="panel-art{{ with $frame.focus }} focus-{{ . }}{{ end }}"><img src="{{ $image.RelPermalink }}" alt="{{ .alt }}"{{ if or $index (not $.home) }} loading="lazy"{{ end }}></div></div>
+      {{ end }}
+    </div>
+    <p class="frame-caption">{{ $frame.caption }}</p>
+  </div>
+  {{ end }}
+  <div class="frame-controls" role="group" aria-label="{{ $exhibit.controls }}" hidden>{{ range $i,$frame := $exhibit.frames }}<button type="button" data-frame-choice="{{ $i }}" aria-pressed="{{ if $i }}false{{ else }}true{{ end }}">{{ .label }}</button>{{ end }}</div>
+  <span class="sr-only" role="status"></span>
+  <figcaption><a href="{{ $exhibit.source }}">{{ $exhibit.credit }} ↗</a>{{ with $exhibit.license }} · <a href="{{ . }}">License</a>{{ end }}{{ if .home }}<a class="study-link" href="{{ $page.RelPermalink }}">Explore study →</a>{{ end }}</figcaption>
+</figure>

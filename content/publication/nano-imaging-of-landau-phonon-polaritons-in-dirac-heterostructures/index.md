@@ -1,32 +1,32 @@
 ---
-title: Landau-Phonon Polaritons in Dirac Heterostructures
+title: "Landau-phonon polaritons in Dirac heterostructures"
 publication_types:
   - "2"
 authors:
-  - Lukas Wehmeier
-  - Suheng Xu
-  - Rafael A Mayer
-  - Brian Vermilyea
-  - Makoto Tsuneto
-  - Michael Dapolito
-  - Rui Pu
-  - Zengyi Du
-  - Xinzhong Chen
-  - Wenjun Zheng
-  - Ran Jing
-  - Zijian Zhou
-  - Kenji Watanabe
-  - Takashi Taniguchi
-  - Adrian Gozar
-  - Qiang Li
-  - Alexey B Kuzmenko
-  - G Lawrence Carr
-  - Xu Du
-  - Michael M Fogler
-  - DN Basov
-  - Mengkun Liu
-doi: https://www.science.org/doi/full/10.1126/sciadv.adp3487
-publication: ScienceAdvances
+  - "Lukas Wehmeier"
+  - "Suheng Xu"
+  - "Rafael A. Mayer"
+  - "Brian Vermilyea"
+  - "Makoto Tsuneto"
+  - "Michael Dapolito"
+  - "Rui Pu"
+  - "Zengyi Du"
+  - "Xinzhong Chen"
+  - "Wenjun Zheng"
+  - "Ran Jing"
+  - "Zijian Zhou"
+  - "Kenji Watanabe"
+  - "Takashi Taniguchi"
+  - "Adrian Gozar"
+  - "Qiang Li"
+  - "Alexey B. Kuzmenko"
+  - "G. Lawrence Carr"
+  - "Xu Du"
+  - "Michael M. Fogler"
+  - "D. N. Basov"
+  - "Mengkun Liu"
+doi: "10.1126/sciadv.adp3487"
+publication: "Science Advances"
 abstract: 'Polaritons are light-matter quasiparticles that govern the optical
   response of quantum materials and enable their nanophotonic applications. We
   have studied a new type of polaritons arising in magnetized graphene
@@ -51,5 +51,13 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2024-09-23T03:10:44.156Z
+date: "2024-09-13"
+
+summary: "Infrared nanoscopy tracks hybrid modes of graphene magnetoexcitons and hBN phonons. Their dispersion displays avoided crossings as the field tunes the modes through resonance."
+topic: "magneto"
+display_title: "Imaging Landau–phonon polaritons"
+question: "What happens when a graphene magnetoexciton meets an hBN phonon?"
+figure_caption: "Field-dependent spectra and near-field measurements show hybrid magnetoexciton–phonon modes."
+volume: "10"
+pages: "eadp3487"
 ---

@@ -1,6 +1,6 @@
 ---
 title: Suheng Xu
-role: Graduate research assistant@ Columbia University in the City of New York
+role: PhD candidate in Physics
 avatar_filename: avatar.jpg
 bio: My research interests include condensed matter physics, nano-optics,
   Terahertz nanoscopy, 2D material and strong correlated material and Machine
@@ -9,7 +9,7 @@ interests: []
 social:
   - icon: envelope
     icon_pack: fas
-    link: sx2277@columbia.edu
+    link: mailto:sx2277@columbia.edu
   - icon: google-scholar
     icon_pack: ai
     link: https://scholar.google.com/citations?user=sI4DJ9sAAAAJ&hl=en

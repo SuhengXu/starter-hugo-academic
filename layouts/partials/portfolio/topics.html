@@ -1,0 +1,9 @@
+<div class="topic-list">
+{{ range (site.GetPage "/research").RegularPages.ByWeight }}
+  {{ $work := site.GetPage (printf "/publication/%s" .Params.lead) }}
+  <a class="topic-row" href="{{ .RelPermalink }}">
+    <span class="topic-image">{{ with $work }}{{ partial "portfolio/image" (dict "page" . "size" "240x154" "decorative" true) }}{{ end }}</span>
+    <h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p><span class="arrow" aria-hidden="true">↗</span>
+  </a>
+{{ end }}
+</div>

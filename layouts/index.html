@@ -1,0 +1,12 @@
+{{ define "main" }}
+{{ $papers := where site.RegularPages "Section" "publication" }}
+{{ $dirac := site.GetPage "/publication/electronic-interactions-in-dirac-fluids-visualized-by-nano-terahertz-spacetime-mapping" }}
+<section class="hero" id="about">
+  <div><div class="eyebrow">Columbia University · Physics</div><h1>Imaging quantum matter in <em>space and time.</em></h1>
+  <p>I use light to follow collective excitations through quantum materials and machine learning to read the patterns they leave behind.</p></div>
+  {{ partial "portfolio/viewer" (dict "page" $dirac "home" true) }}
+</section>
+<section id="projects" aria-labelledby="research-heading"><div class="section-head"><h2 id="research-heading">Research topics</h2><span class="eyebrow">{{ len $papers }} works</span></div>{{ partial "portfolio/topics" . }}</section>
+<section id="publications" class="latest" aria-labelledby="recent-heading"><span id="featured"></span><div class="section-head"><h2 id="recent-heading">Recent publications</h2><a class="text-link" href="{{ (site.GetPage "/publication").RelPermalink }}">Full archive →</a></div>
+{{ range first 5 $papers.ByDate.Reverse }}<a class="recent-row" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time><span>{{ .Params.display_title | default .Title }}</span><span class="journal">{{ .Params.publication }}</span><span class="arrow" aria-hidden="true">↗</span></a>{{ end }}
+</section>{{ end }}

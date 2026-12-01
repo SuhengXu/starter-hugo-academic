@@ -2,24 +2,24 @@
 title: Space-time duality in polariton dynamics
 publication_types:
   - "3"
-authors: 
-  - Suheng Xu
-  - Seunghwi Kim
-  - Rocco A. Vitalone
-  - Birui Yang
-  - Josh Swann
-  - Enrico M. Renzi
-  - Yuchen Lin
-  - Taketo Handa
-  - Xiaoyang Zhu
-  - James Hone
-  - Cory Dean
-  - Andrea Cavalleri
-  - M. M. Fogler
-  - Andrew J. Millis
-  - Andrea Alu
-  - D. N. Basov
-doi: https://arxiv.org/abs/2506.18224
+authors:
+  - "Suheng Xu"
+  - "Seunghwi Kim"
+  - "Rocco A. Vitalone"
+  - "Birui Yang"
+  - "Josh Swann"
+  - "Enrico M. Renzi"
+  - "Yuchen Lin"
+  - "Taketo Handa"
+  - "X. -Y. Zhu"
+  - "James Hone"
+  - "Cory Dean"
+  - "Andrea Cavalleri"
+  - "M. M. Fogler"
+  - "Andrew J. Millis"
+  - "Andrea Alu"
+  - "D. N. Basov"
+doi: "10.48550/arXiv.2506.18224"
 abstract: The spatial and temporal dynamics of wave propagation are intertwined.
   A common manifestation of this duality emerges in the spatial and temporal
   decay of waves as they propagate through a lossy medium. A complete
@@ -41,5 +41,14 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2025-06-24T01:49:39.493Z
+date: 2025-06-17T00:23:54Z
+
+summary: "Shaping the time dependence of the excitation suppresses the spatial decay of polaritons in bilayer graphene."
+
+publication: "arXiv preprint"
+topic: "spacetime"
+display_title: "Controlling how far a polariton travels"
+question: "Can shaping an excitation in time control how far a polariton travels?"
+figure_caption: "Spatial profiles of the polariton field for different temporal excitation conditions."
+preprint: true
 ---

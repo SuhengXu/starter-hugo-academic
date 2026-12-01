@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{ $key := path.Base .File.Dir }}{{ $papers := where site.RegularPages "Section" "publication" }}{{ $primary := (where $papers "Params.topic" $key).ByDate.Reverse }}
+<div class="page-intro"><a class="back" href="{{ .Parent.RelPermalink }}">← Research topics</a><h1>{{ .Title }}</h1><p class="lede">{{ .Params.summary }}</p></div>
+{{ if .Params.groups }}{{ range .Params.groups }}<div class="section-head"><h2>{{ . }}</h2></div>{{ range where $primary "Params.group" . }}{{ partial "portfolio/paper-row" . }}{{ end }}{{ end }}
+{{ else }}<div class="section-head"><h2>Selected work</h2><span class="eyebrow">{{ len $primary }} works</span></div>{{ range $primary }}{{ partial "portfolio/paper-row" . }}{{ end }}{{ end }}
+{{ $related := slice }}{{ range $papers.ByDate.Reverse }}{{ if in .Params.also_topics $key }}{{ $related = $related | append . }}{{ end }}{{ end }}
+{{ with $related }}<div class="section-head secondary"><h2>Related reading</h2></div>{{ range . }}{{ partial "portfolio/paper-row" . }}{{ end }}{{ end }}
+{{ end }}

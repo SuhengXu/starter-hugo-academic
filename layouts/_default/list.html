@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="page-intro"><h1>{{ .Title }}</h1>{{ with .Content }}<div class="lede">{{ . }}</div>{{ end }}</div>
+{{ range .Pages.ByDate.Reverse }}{{ if and .IsPage (eq .Section "publication") }}{{ partial "portfolio/paper-row" . }}{{ else }}<div class="section-head"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></div>{{ end }}{{ else }}<a class="text-link" href="{{ (site.GetPage "/research").RelPermalink }}">Explore research topics →</a>{{ end }}
+{{ end }}

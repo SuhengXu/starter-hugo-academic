@@ -6,39 +6,39 @@ url_pdf: ""
 publication_types:
   - "2"
 authors:
-  - Matthew Fu
-  - Suheng Xu
-  - Shuai Zhang
-  - Francesco L. Ruta
-  - Jordan Pack
-  - Rafael A. Mayer
-  - Xinzhong Chen
-  - Samuel L. Moore
-  - Daniel J. Rizzo
-  - Bjarke S. Jessen
-  - Matthew Cothrine
-  - David G. Mandrus
-  - Kenji Watanabe
-  - Takashi Taniguchi
-  - Cory R. Dean
-  - Abhay N. Pasupathy
-  - Valentina Bisogni
-  - P. James Schuck
-  - Andrew J. Millis
-  - Mengkun Liu
-  - D. N. Basov
+  - "Matthew Fu"
+  - "Suheng Xu"
+  - "Shuai Zhang"
+  - "Francesco L. Ruta"
+  - "Jordan Pack"
+  - "Rafael A. Mayer"
+  - "Xinzhong Chen"
+  - "Samuel L. Moore"
+  - "Daniel J. Rizzo"
+  - "Bjarke S. Jessen"
+  - "Matthew Cothrine"
+  - "David G. Mandrus"
+  - "Kenji Watanabe"
+  - "Takashi Taniguchi"
+  - "Cory R. Dean"
+  - "Abhay N. Pasupathy"
+  - "Valentina Bisogni"
+  - "P. James Schuck"
+  - "Andrew J. Millis"
+  - "Mengkun Liu"
+  - "D. N. Basov"
 author_notes:
   - Equal contribution
   - Equal contribution
-publication: Nano Letter
-summary: ""
+publication: "Nano Letters"
+summary: "A Gaussian process recovers plasmon features from spiral scans using one-eleventh as many sampled points as the reference raster scan."
 url_dataset: ""
 url_project: ""
 publication_short: ""
 url_source: ""
 url_video: ""
-title: Accelerated Nano-Optical Imaging through Sparse Sampling
-doi: https://pubs.acs.org/doi/10.1021/acs.nanolett.3c03733
+title: "Accelerated Nano-Optical Imaging through Sparse Sampling"
+doi: "10.1021/acs.nanolett.3c03733"
 featured: False
 tags:
   - Polaritonics
@@ -49,19 +49,17 @@ image:
   focal_point: ""
   preview_only: false
   filename: featured.png
-date: 2024-02-19T20:35:50.208Z
+date: "2024-02-21"
 url_slides: ""
 publishDate: 2024-02-09T00:00:00.000Z
 url_poster: ""
 url_code: ""
+topic: "ai"
+display_title: "Reconstructing a nano-optical image from a sparse spiral"
+question: "How much of a near-field image must a microscope actually measure?"
+figure_caption: "The tip samples a spiral path, and a Gaussian process reconstructs the near-field image."
+volume: "24"
+pages: "2149-2156"
+exhibit: "scans"
+contribution: "Matthew Fu and I contributed equally and are corresponding authors."
 ---
-
-{{% callout note %}}
-Click the *Cite* button above to demo the feature to enable visitors to import publication metadata into their reference management software.
-{{% /callout %}}
-
-{{% callout note %}}
-Create your slides in Markdown - click the *Slides* button to check out the example.
-{{% /callout %}}
-
-Supplementary notes can be added here, including [code, math, and images](https://wowchemy.com/docs/writing-markdown-latex/).

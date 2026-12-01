@@ -1,0 +1,5 @@
+{{ $work := .page }}
+{{ with $work.Resources.GetMatch "*eatured*" }}
+  {{ $img := .Fit (printf "%s webp q88" $.size) }}
+  <img src="{{ $img.RelPermalink }}" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ if $.decorative }}{{ else }}{{ $work.Params.figure_caption | default $work.Title }}{{ end }}" loading="lazy" decoding="async">
+{{ end }}

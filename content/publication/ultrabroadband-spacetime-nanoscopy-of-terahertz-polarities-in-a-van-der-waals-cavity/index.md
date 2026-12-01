@@ -1,30 +1,29 @@
 ---
-title: Ultrabroadband Spacetime Nanoscopy of Terahertz Polarities in a van der
-  Waals Cavity
+title: "Ultrabroadband Spacetime Nanoscopy of Terahertz Polaritons in a van der Waals Cavity"
 publication_types:
   - "0"
   - "2"
 authors:
-  - Lukas Wehmeier
-  - Suheng Xu
-  - Xinzhong Chen
-  - Shang-jie Yu
-  - Yuchen Lin
-  - Zhenbing Dai
-  - Heng Wang
-  - Helen Yao
-  - Jenny Hu
-  - Christopher C. Homes
-  - Eli Janzen
-  - James H. Edgar
-  - Xiaolin Zheng
-  - Tony F. Heinz
-  - Jonathan A. Fan
-  - D. N. Basov
-  - G. L. Carr
-  - Mengkun Liu
-doi: https://doi.org/10.1002/smll.202505899
-publication: Small
+  - "Lukas Wehmeier"
+  - "Suheng Xu"
+  - "Xinzhong Chen"
+  - "Shang‐Jie Yu"
+  - "Yuchen Lin"
+  - "Zhenbing Dai"
+  - "Heng Wang"
+  - "Helen Yao"
+  - "Jenny Hu"
+  - "Christopher C. Homes"
+  - "Eli Janzen"
+  - "James H. Edgar"
+  - "Xiaolin Zheng"
+  - "Tony F. Heinz"
+  - "Jonathan A. Fan"
+  - "D.N. Basov"
+  - "G.L. Carr"
+  - "Mengkun Liu"
+doi: "10.1002/smll.202505899"
+publication: "Small"
 abstract: Guiding, storing, and processing light at the nanoscale hinges on
   understanding how polaritons — hybrid quasiparticles of light and matter —
   propagate and interfere in both space and time. This work introduces a
@@ -45,5 +44,13 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2026-01-19T18:51:43.025Z
+date: "2026-02-01"
+
+summary: "Synchrotron-based nanoscopy tracks the creation and interference of wave packets in a van der Waals cavity across the 5–50 THz range."
+topic: "spacetime"
+display_title: "Ultrabroadband spacetime nanoscopy"
+question: "How do polariton wave packets form and interfere inside a nanoscale cavity?"
+figure_caption: "Cavity spacetime maps show the creation and interference of terahertz polaritons."
+volume: "22"
+pages: "e05899"
 ---

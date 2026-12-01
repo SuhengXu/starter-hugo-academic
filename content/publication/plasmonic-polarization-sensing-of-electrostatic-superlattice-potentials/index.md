@@ -1,28 +1,28 @@
 ---
-title: Plasmonic polarization sensing of electrostatic superlattice potentials
+title: "Plasmonic Polarization Sensing of Electrostatic Superlattice Potentials"
 publication_types:
   - "2"
 authors:
-  - Shuai Zhang
-  - Jordan Fonseca
-  - Daniel Bennett
-  - Zhiyuan Sun
-  - Junhe Zhang
-  - Ran Jing
-  - Suheng Xu
-  - Leo He
-  - S.L. Moore
-  - S.E.Rossi
-  - Dmitry Ovchinnikov
-  - David Cobden
-  - Pablo. Jarillo-Herrero
-  - M.M. Fogler
-  - Philip Kim
-  - Efthimios Kaxiras
-  - Xiaodong Xu
-  - D.N. Basov
-doi: https://doi.org/10.1103/PhysRevX.15.011019
-publication: Physical review X
+  - "Shuai Zhang"
+  - "Jordan Fonseca"
+  - "Daniel Bennett"
+  - "Zhiyuan Sun"
+  - "Junhe Zhang"
+  - "Ran Jing"
+  - "Suheng Xu"
+  - "Leo He"
+  - "S. L. Moore"
+  - "S. E. Rossi"
+  - "Dmitry Ovchinnikov"
+  - "David Cobden"
+  - "Pablo Jarillo-Herrero"
+  - "M. M. Fogler"
+  - "Philip Kim"
+  - "Efthimios Kaxiras"
+  - "Xiaodong Xu"
+  - "D. N. Basov"
+doi: "10.1103/PhysRevX.15.011019"
+publication: "Physical Review X"
 abstract: Plasmon polaritons are formed by coupling light with delocalized
   electrons. The half-light and half-matter nature of plasmon polaritons endows
   them with unparalleled tunability via a range of parameters, such as
@@ -51,5 +51,14 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2025-02-01T03:15:11.739Z
+date: "2025-01-31"
+
+summary: "Graphene plasmon images reveal how the polarization texture of twisted boron nitride responds to an applied electric field."
+topic: "other"
+display_title: "Reading a superlattice through graphene plasmons"
+question: "Can graphene plasmons reveal polarization textures in twisted boron nitride?"
+figure_caption: "Plasmons in graphene sense the polarization pattern of the underlying superlattice."
+volume: "15"
+pages: "011019"
+group: "Polariton optics and interfaces"
 ---

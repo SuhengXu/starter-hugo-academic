@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="page-intro"><p class="eyebrow">Research archive</p><h1>Publications</h1><p class="lede">Find a paper by topic, year, title or author.</p></div>
+<div class="filter-bar" data-filters hidden><label>Search<input type="search" placeholder="Title, author or keyword" id="search-works"></label><label>Topic<select id="filter-topic"><option value="">All topics</option>{{ range (site.GetPage "/research").RegularPages.ByWeight }}<option value="{{ path.Base .File.Dir }}">{{ .Title }}</option>{{ end }}</select></label>
+<label>Year<select id="filter-year"><option value="">All years</option>{{ range .RegularPages.GroupByDate "2006" "desc" }}<option>{{ .Key }}</option>{{ end }}</select></label>
+<label>Publication type<select id="filter-kind"><option value="">All types</option><option value="journal">Journal article</option><option value="preprint">Preprint</option></select></label></div>
+<p class="result-count" role="status" id="result-count">{{ len .RegularPages }} works</p>
+<div id="all-works">{{ range .RegularPages.ByDate.Reverse }}{{ partial "portfolio/paper-row" . }}{{ end }}</div><button type="button" class="button" id="clear-filters" hidden>Clear filters</button>{{ end }}

@@ -1,0 +1,100 @@
+temperatures:
+  title: Plasmons in graphene
+  label: Terahertz nanoscopy
+  controls: Temperature
+  credit: Fig. 3A–C · S. Xu et al. · Science Advances (2024)
+  source: https://doi.org/10.1126/sciadv.ado5553
+  frames:
+    - label: Compare all
+      caption: "At a fixed gate voltage of 15 V, the fringes persist to later delays as the ribbon cools. Color shows the second spatial derivative of the near-field signal."
+      images:
+        - {file: temperatures.webp, alt: "Position versus time delay at 300, 170 and 55 K."}
+    - label: 300 K
+      caption: At room temperature the strongest interference fringes fall near the beginning of the delay window.
+      images:
+        - {file: 300k.webp, alt: "Measured spacetime map of graphene at 300 K."}
+    - label: 170 K
+      caption: At 170 K the oscillations persist for more cycles across the ribbon.
+      images:
+        - {file: 170k.webp, alt: "Measured spacetime map of the same ribbon at 170 K."}
+    - label: 55 K
+      caption: At 55 K a sequence of fringes remains visible at later delays.
+      images:
+        - {file: 55k.webp, alt: "Measured spacetime map of the same ribbon at 55 K."}
+fields:
+  title: Following a quantum Hall boundary
+  label: Infrared photocurrent
+  controls: Magnetic field
+  credit: Cropped from Fig. 4 · Dai et al. (2026) · CC BY 4.0
+  source: https://www.nature.com/articles/s41377-026-02455-7/figures/4
+  license: https://creativecommons.org/licenses/by/4.0/
+  frames:
+    - label: All fields
+      caption: "Compare the six photocurrent maps near charge neutrality. The dotted curve in the positive-field panels marks the internal boundary. Green lines trace the device edges."
+      images:
+        - {file: all-fields.webp, alt: "Figure 4. Six measured maps from ±2.5 to ±7 T with original scale bar and color key."}
+    - label: "+2.5 T"
+      caption: The dotted boundary curves through the interior. The scale bar is 2 µm.
+      images:
+        - {file: plus-2-5.webp, alt: "Figure 4a. Photocurrent at positive 2.5 tesla."}
+    - label: "+5 T"
+      caption: At 5 T the boundary approaches the lower edge of the device.
+      images:
+        - {file: plus-5.webp, alt: "Figure 4b. Photocurrent at positive 5 tesla."}
+    - label: "+7 T"
+      caption: At 7 T the bright field-dependent response follows much of the lower edge.
+      images:
+        - {file: plus-7.webp, alt: "Figure 4c. Photocurrent at positive 7 tesla."}
+    - label: "−2.5 T"
+      caption: Reversing the field changes the polarity and the spatial pattern of the photocurrent.
+      images:
+        - {file: minus-2-5.webp, alt: "Figure 4d. Photocurrent at negative 2.5 tesla."}
+    - label: "−5 T"
+      caption: Compare the response along the lower edge with the positive 5 T measurement.
+      images:
+        - {file: minus-5.webp, alt: "Figure 4e. Photocurrent at negative 5 tesla."}
+    - label: "−7 T"
+      caption: The lower-edge signal is predominantly red at −7 T and blue at +7 T.
+      images:
+        - {file: minus-7.webp, alt: "Figure 4f. Photocurrent at negative 7 tesla."}
+scans:
+  title: From a sparse spiral to a near-field image
+  label: Gaussian process reconstruction
+  controls: Scan region
+  credit: Cropped from Fig. 1b–f · Fu, Xu et al. · Author manuscript
+  source: https://www.osti.gov/servlets/purl/2472848
+  frames:
+    - label: Region 1
+      caption: The dashed circle marked Region 1 on the raster image locates the 2 µm-radius spiral. Compare the fringes near the graphene edge in the reconstruction and the reference.
+      images:
+        - {file: spiral-1.webp, label: Sampled points, alt: "Measured near-field signal along the larger spiral."}
+        - {file: gp-1.webp, label: Reconstruction, alt: "Gaussian process reconstruction for region 1."}
+        - {file: raster.webp, label: Reference raster, alt: "Overview raster with the location of both spiral scans marked."}
+    - label: Region 2
+      caption: Region 2 samples a smaller area with a 1 µm-radius spiral. The raster shows both scan locations in the same device.
+      images:
+        - {file: spiral-2.webp, label: Sampled points, alt: "Measured near-field signal along the smaller spiral."}
+        - {file: gp-2.webp, label: Reconstruction, alt: "Gaussian process reconstruction for region 2."}
+        - {file: raster.webp, label: Reference raster, alt: "Overview raster with both regions marked."}
+refraction:
+  title: Trace a polariton ray
+  label: Ray schematic
+  controls: Trace the path
+  credit: Cropped from Fig. 1C · Sternbach et al. · Author preprint
+  source: https://arxiv.org/abs/2209.15155
+  frames:
+    - label: Incident ray
+      focus: top
+      caption: Follow a red ray toward the interface in the type I crystal, hBN. Its lateral displacement is shown by the red arrow below.
+      images:
+        - {file: refraction.webp, alt: "Red incident rays in hBN above the horizontal interface and blue refracted rays in molybdenum oxide below."}
+    - label: Interface
+      focus: middle
+      caption: At the horizontal boundary, the ray crosses into the type II crystal. Its direction of travel parallel to the interface reverses.
+      images:
+        - {file: refraction.webp, alt: "The ray changes direction at the interface between hBN and molybdenum oxide."}
+    - label: Refracted ray
+      focus: bottom
+      caption: The blue ray continues through MoO₃ with a lateral displacement opposite to that in hBN.
+      images:
+        - {file: refraction.webp, alt: "Blue rays in the type II crystal bend back laterally after crossing the interface."}

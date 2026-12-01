@@ -1,0 +1,10 @@
+{{- $kind := cond (eq .Params.preprint true) "misc" "article" -}}
+@{{ $kind }}{xu-{{ .File.ContentBaseName | anchorize }}-{{ .Date.Year }},
+  title = {{ printf "{{%s}}" .Title }},
+  author = {{ printf "{%s}" (delimit .Params.authors " and ") }},
+  year = {{ printf "{%d}" .Date.Year }},
+  {{ if .Params.preprint }}howpublished{{ else }}journal{{ end }} = {{ printf "{%s}" (replace .Params.publication "&" "\\&") }},{{ with .Params.volume }}
+  volume = {{ printf "{%s}" . }},{{ end }}{{ with .Params.pages }}
+  pages = {{ printf "{%s}" (replace . "-" "--") }},{{ end }}
+  doi = {{ printf "{%s}" .Params.doi }}
+}

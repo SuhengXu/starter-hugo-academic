@@ -1,0 +1,6 @@
+{{ $topic := site.GetPage (printf "/research/%s" (.Params.topic | default "other")) }}
+<article class="paper-row" data-topic="{{ .Params.topic }}" data-year="{{ .Date.Year }}" data-kind="{{ if .Params.preprint }}preprint{{ else }}journal{{ end }}" data-authors="{{ delimit .Params.authors " " }}">
+  <a class="paper-image" href="{{ .RelPermalink }}" aria-label="View {{ .Title }}">{{ partial "portfolio/image" (dict "page" . "size" "430x285" "decorative" true) }}</a>
+  <div><p class="paper-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006" }}</time> · {{ .Params.publication }}{{ if and .Params.preprint (not (in (lower .Params.publication) "preprint")) }} · Preprint{{ end }}</p>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p class="finding">{{ .Params.summary }}</p>{{ with $topic }}<a class="topic-tag" href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</div>
+</article>

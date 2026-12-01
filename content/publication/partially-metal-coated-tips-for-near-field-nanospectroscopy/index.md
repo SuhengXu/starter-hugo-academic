@@ -1,18 +1,18 @@
 ---
-title: Partially Metal-Coated Tips for Near-Field Nanospectroscopy
+title: "Partially Metal-Coated Tips for Near-Field Nanospectroscopy"
 publication_types:
   - "2"
 authors:
-  - Yujia Zhang
-  - Xinzhong Chen
-  - Derek Chen
-  - Ziheng Yao
-  - Suheng Xu
-  - Patrick McArdle
-  - M Mumtaz Qazilbash
-  - Mengkun Liu
-doi: https://doi.org/10.1103/PhysRevApplied.15.014048
-publication: Physical Review Applied
+  - "Yujia Zhang"
+  - "Xinzhong Chen"
+  - "Derek Chen"
+  - "Ziheng Yao"
+  - "Suheng Xu"
+  - "Patrick McArdle"
+  - "M. Mumtaz Qazilbash"
+  - "Mengkun Liu"
+doi: "10.1103/PhysRevApplied.15.014048"
+publication: "Physical Review Applied"
 abstract: Gold coating changes the performance of SNOM's tip.
 draft: false
 featured: false
@@ -20,7 +20,16 @@ image:
   filename: featured
   focal_point: Smart
   preview_only: false
-date: 2021-01-27T22:28:17.886Z
+date: "2021-01-27"
+
+summary: "Finite-element calculations show how changing the length of a gold coating tunes a probe’s antenna resonance and local field enhancement."
+topic: "other"
+display_title: "Tuning the near field of a coated probe"
+question: "How does the length of a metal coating affect the field at a probe tip?"
+figure_caption: "Calculated electric-field enhancement around the apex of a partially coated tip."
+volume: "15"
+pages: "014048"
+group: "Methods and instrumentation"
 ---
 Scanning probes with functional optical responses are key components of scanning near-field optical microscopes. For nanospectroscopy performed at IR and terahertz (THz) frequencies, one major challenge is that the commonly used metal-coated silicon tips yield nonadjustable coupling efficiency across the spectrum, which greatly limits the signal-to-noise ratio. Here, we test the possibility of a generic design scheme for wavelength-selective tip enhancement via finite-element numerical modeling. We employ a 
 Si
