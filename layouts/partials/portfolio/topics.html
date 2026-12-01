@@ -1,29 +1,46 @@
 {{ $topics := (site.GetPage "/research").RegularPages.ByWeight }}
+{{ $publications := (where site.RegularPages "Section" "publication").ByDate.Reverse }}
 <div class="topic-list" data-topic-browser>
 {{ range $index, $topic := $topics }}
-  {{ $work := site.GetPage (printf "/publication/%s" .Params.lead) }}
+  {{ $papers := where $publications "Params.topic" (path.Base .File.Dir) }}
+  {{ $lead := site.GetPage (printf "/publication/%s" .Params.lead) }}
+  {{ $ordered := slice }}
+  {{ if in $papers $lead }}{{ $ordered = $ordered | append $lead }}{{ end }}
+  {{ range $papers }}{{ if ne . $lead }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
   {{ $id := printf "topic-preview-%d" $index }}
   <div class="topic-entry">
     <div class="topic-choice">
       <a class="topic-row" href="{{ .RelPermalink }}">
-        <span class="topic-image">{{ with $work }}{{ partial "portfolio/image" (dict "page" . "size" "320x200" "decorative" true) }}{{ end }}</span>
+        <span class="topic-image">{{ range first 1 $ordered }}{{ partial "portfolio/image" (dict "page" . "size" "320x200" "decorative" true) }}{{ end }}</span>
         <div><h3>{{ .Title }}</h3><p>{{ .Params.summary }}</p></div>
       </a>
-      {{ with $work }}<button class="preview-toggle" type="button" aria-label="Preview {{ $topic.Title }}" aria-controls="{{ $id }}" aria-expanded="false" hidden>Preview</button>{{ end }}
+      {{ if $ordered }}<button class="preview-toggle" type="button" aria-label="Preview {{ $topic.Title }}" aria-controls="{{ $id }}" aria-expanded="false" hidden>Preview</button>{{ end }}
     </div>
-    {{ with $work }}
-    <section class="topic-preview" id="{{ $id }}" aria-label="{{ $topic.Title }} featured paper" hidden>
-      {{ with .Resources.GetMatch "*eatured*" }}
-      <a class="zoom" href="{{ .RelPermalink }}" aria-label="Enlarge figure for {{ $work.Title }}" data-caption="{{ $work.Params.figure_caption }}">
-        {{ partial "portfolio/image" (dict "page" $work "size" "1200x740") }}<span aria-hidden="true">Enlarge ↗</span>
-      </a>
-      {{ end }}
-      <div class="preview-copy">
-        <p class="paper-meta">{{ .Params.publication }} · {{ .Date.Year }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ .Params.display_title | default .Title }}</a></h3>
-        <p>{{ .Params.summary }}</p>
-        <a class="text-link" href="{{ $topic.RelPermalink }}">Explore {{ $topic.Title }} →</a>
+    {{ if $ordered }}
+    <section class="topic-preview" id="{{ $id }}" aria-label="{{ $topic.Title }} paper previews" hidden>
+      <div class="paper-picker">
+        <span class="paper-meta">Paper <span data-paper-number>1</span> of {{ len $ordered }}</span>
+        <div class="paper-stops" role="group" aria-label="Choose a paper">
+          {{ range $i, $paper := $ordered }}
+          <button type="button" aria-label="{{ .Title }}" title="{{ .Title }}" aria-pressed="{{ eq $i 0 }}"></button>
+          {{ end }}
+        </div>
       </div>
+      {{ range $i, $paper := $ordered }}
+      <div class="preview-paper" {{ if $i }}hidden{{ end }}>
+        {{ with .Resources.GetMatch "*eatured*" }}
+        <a class="zoom" href="{{ .RelPermalink }}" aria-label="Enlarge figure for {{ $paper.Title }}" data-caption="{{ $paper.Params.figure_caption | default $paper.Title }}">
+          {{ partial "portfolio/image" (dict "page" $paper "size" "1200x740") }}<span aria-hidden="true">Enlarge ↗</span>
+        </a>
+        {{ end }}
+        <div class="preview-copy">
+          <p class="paper-meta">{{ .Params.publication }} · {{ .Date.Year }}</p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Params.display_title | default .Title }}</a></h3>
+          <p>{{ .Params.summary }}</p>
+        </div>
+      </div>
+      {{ end }}
+      <a class="text-link preview-explore" href="{{ $topic.RelPermalink }}">Explore {{ $topic.Title }} →</a>
     </section>
     {{ end }}
   </div>

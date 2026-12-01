@@ -73,7 +73,16 @@ document.querySelectorAll('[data-topic-browser]').forEach(browser => {
   if (!buttons.length) return;
   const wide = matchMedia('(min-width: 900px)');
   const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let pending;
+  let rotation;
+  function stopRotation() {
+    clearTimeout(pending);
+    clearInterval(rotation);
+  }
+  window.addEventListener('blur', stopRotation);
+  document.addEventListener('visibilitychange', stopRotation);
+  reducedMotion.addEventListener('change', stopRotation);
   function select(selected) {
     for (const button of buttons) {
       const open = button === selected;
@@ -84,25 +93,54 @@ document.querySelectorAll('[data-topic-browser]').forEach(browser => {
   }
   for (const button of buttons) {
     const choice = button.closest('.topic-choice');
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const papers = [...panel.querySelectorAll('.preview-paper')];
+    const stops = [...panel.querySelectorAll('.paper-stops button')];
+    const number = panel.querySelector('[data-paper-number]');
+    let current = 0;
+
+    function showPaper(index) {
+      if (index === current) return;
+      papers[current].hidden = true;
+      stops[current].setAttribute('aria-pressed', 'false');
+      current = index;
+      papers[current].hidden = false;
+      stops[current].setAttribute('aria-pressed', 'true');
+      number.textContent = String(current + 1);
+    }
+    stops.forEach((stop, index) => {
+      stop.addEventListener('pointerenter', event => {
+        if (hover.matches && event.pointerType !== 'touch') showPaper(index);
+      });
+      stop.addEventListener('click', () => showPaper(index));
+    });
+
     button.hidden = false;
     choice.addEventListener('pointerenter', event => {
-      if (wide.matches && hover.matches && event.pointerType !== 'touch') {
-        pending = setTimeout(() => select(button), 100);
-      }
+      if (!wide.matches || !hover.matches || event.pointerType === 'touch') return;
+      stopRotation();
+      pending = setTimeout(() => {
+        select(button);
+        if (papers.length > 1 && !reducedMotion.matches) {
+          rotation = setInterval(() => showPaper((current + 1) % papers.length), 5500);
+        }
+      }, 100);
     });
-    choice.addEventListener('pointerleave', () => clearTimeout(pending));
+    choice.addEventListener('pointerleave', stopRotation);
     choice.addEventListener('focusin', () => {
-      clearTimeout(pending);
+      stopRotation();
       if (wide.matches) select(button);
     });
+    panel.addEventListener('focusin', stopRotation);
     button.addEventListener('click', () => {
+      stopRotation();
       select(!wide.matches && button.getAttribute('aria-expanded') === 'true' ? null : button);
     });
   }
   browser.style.setProperty('--topic-count', buttons.length);
   browser.classList.add('topic-browser-ready');
   function setLayout() {
-    clearTimeout(pending);
+    stopRotation();
     select(wide.matches ? buttons[0] : null);
   }
   setLayout();

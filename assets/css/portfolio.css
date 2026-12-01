@@ -420,6 +420,33 @@ nav [aria-current] {
   overflow:hidden;
   align-self:start;
 }
+.paper-picker {
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:.35rem 1rem;
+  border-bottom:1px solid var(--line);
+}
+.paper-picker .paper-meta {white-space:nowrap;margin:0}
+.paper-stops {display:flex;flex:1;min-width:0}
+.paper-stops button {
+  flex:1;
+  min-width:0;
+  height:2.75rem;
+  padding:0 2px;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+}
+.paper-stops button::after {
+  content:"";
+  display:block;
+  height:4px;
+  border-radius:2px;
+  background:var(--muted);
+  opacity:.45;
+}
+.paper-stops button[aria-pressed=true]::after {background:var(--accent);opacity:1}
 .topic-preview .zoom {border-radius:0;padding:1rem}
 .topic-preview .zoom img {
   display:block;
@@ -430,7 +457,7 @@ nav [aria-current] {
 .preview-copy {padding:1.1rem clamp(1rem,2vw,2rem) 1.4rem}
 .preview-copy h3 {margin:.4rem 0}
 .preview-copy h3 a {text-decoration:none}
-.preview-copy .text-link {display:inline-block;margin-top:.8rem}
+.preview-explore {display:inline-block;margin:0 clamp(1rem,2vw,2rem) 1.4rem}
 @media(min-width:900px) {
   .topic-browser-ready {
     display:grid;
@@ -444,13 +471,14 @@ nav [aria-current] {
   .topic-browser-ready .topic-preview {grid-column:2;grid-row:1 / span var(--topic-count);margin:.9rem 0}
 }
 @media(max-width:560px) {
+  .paper-picker {display:block;padding-top:.7rem}
   .topic-row {gap:.65rem;grid-template-columns:3.4rem minmax(0,1fr)}
   .topic-choice {flex-wrap:wrap;gap:.4rem}
   .topic-choice .topic-row {flex-basis:100%}
   .preview-toggle {margin-left:4.05rem;min-height:44px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .topic-preview:not([hidden]),dialog[open] {animation:figure-arrive .24s ease-out}
+  .preview-paper:not([hidden]),dialog[open] {animation:figure-arrive .24s ease-out}
   .topic-image img {transition:transform .24s ease}
   .topic-choice:has([aria-expanded=true]) .topic-image img {transform:scale(1.07)}
   @keyframes figure-arrive {from {opacity:.4;transform:translateY(5px)} to {opacity:1;transform:translateY(0)}}
