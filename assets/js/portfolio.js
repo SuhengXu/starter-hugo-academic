@@ -68,21 +68,138 @@ if (filters) {
     filter(true); search.focus();
   });
 }
-const figureLink = document.querySelector('a.zoom');
-if (figureLink && typeof HTMLDialogElement !== 'undefined') {
+document.querySelectorAll('[data-topic-browser]').forEach(browser => {
+  const buttons = [...browser.querySelectorAll('.preview-toggle')];
+  if (!buttons.length) return;
+  const wide = matchMedia('(min-width: 900px)');
+  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  let pending;
+  function select(selected) {
+    for (const button of buttons) {
+      const open = button === selected;
+      button.setAttribute('aria-expanded', String(open));
+      button.textContent = open && !wide.matches ? 'Hide preview' : 'Preview';
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
+    }
+  }
+  for (const button of buttons) {
+    const choice = button.closest('.topic-choice');
+    button.hidden = false;
+    choice.addEventListener('pointerenter', event => {
+      if (wide.matches && hover.matches && event.pointerType !== 'touch') {
+        pending = setTimeout(() => select(button), 100);
+      }
+    });
+    choice.addEventListener('pointerleave', () => clearTimeout(pending));
+    choice.addEventListener('focusin', () => {
+      clearTimeout(pending);
+      if (wide.matches) select(button);
+    });
+    button.addEventListener('click', () => {
+      select(!wide.matches && button.getAttribute('aria-expanded') === 'true' ? null : button);
+    });
+  }
+  browser.style.setProperty('--topic-count', buttons.length);
+  browser.classList.add('topic-browser-ready');
+  function setLayout() {
+    clearTimeout(pending);
+    select(wide.matches ? buttons[0] : null);
+  }
+  setLayout();
+  wide.addEventListener('change', setLayout);
+});
+
+const figureLinks = document.querySelectorAll('a.zoom, a.panel-enlarge');
+if (figureLinks.length && typeof HTMLDialogElement !== 'undefined') {
   const dialog = document.createElement('dialog');
-  dialog.setAttribute('aria-label', 'Enlarged paper figure');
+  dialog.setAttribute('aria-label', 'Enlarged figure');
+  const tools = document.createElement('div');
+  tools.className = 'figure-tools';
+  const zoom = document.createElement('button');
   const close = document.createElement('button');
-  close.type = 'button'; close.className = 'button'; close.textContent = 'Close';
+  for (const button of [zoom, close]) {
+    button.type = 'button';
+    button.className = 'button';
+    tools.append(button);
+  }
+  close.textContent = 'Close';
+  const viewport = document.createElement('div');
+  viewport.className = 'figure-viewport';
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', 'Figure detail. Use the arrow keys to pan when zoomed.');
   const image = document.createElement('img');
-  image.alt = figureLink.querySelector('img').alt;
   const caption = document.createElement('p');
-  caption.textContent = figureLink.closest('figure').querySelector('figcaption').textContent;
-  dialog.append(close,image,caption); document.body.append(dialog);
-  figureLink.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault(); image.src = figureLink.href; dialog.showModal();
+  viewport.append(image);
+  dialog.append(tools, viewport, caption);
+  document.body.append(dialog);
+  function fit() {
+    viewport.classList.remove('is-zoomed');
+    zoom.textContent = 'Zoom 2×';
+    zoom.setAttribute('aria-pressed', 'false');
+    viewport.scrollTo(0, 0);
+  }
+  zoom.addEventListener('click', () => {
+    if (viewport.classList.contains('is-zoomed')) return fit();
+    if (!image.naturalWidth) return;
+    const width = Math.min(image.clientWidth, image.clientHeight * image.naturalWidth / image.naturalHeight);
+    viewport.style.setProperty('--zoom-width', (2 * width) + 'px');
+    viewport.classList.add('is-zoomed');
+    zoom.textContent = 'Fit figure';
+    zoom.setAttribute('aria-pressed', 'true');
+    viewport.scrollTo((viewport.scrollWidth - viewport.clientWidth) / 2, (viewport.scrollHeight - viewport.clientHeight) / 2);
+    viewport.focus({preventScroll:true});
   });
+  for (const link of figureLinks) {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      fit();
+      image.src = link.href;
+      image.alt = link.querySelector('img').alt;
+      caption.textContent = link.dataset.caption || link.closest('figure').querySelector('figcaption').textContent;
+      dialog.showModal();
+    });
+  }
   close.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => { if(event.target===dialog) dialog.close(); });
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  });
 }
+
+// Match the lens to the visible bitmap, including any margins from object-fit: contain.
+const canMagnify = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+document.querySelectorAll('.paper-story a.zoom, .paper-story a.panel-enlarge').forEach(link => {
+  const image = link.querySelector('img');
+  const lens = document.createElement('i');
+  lens.className = 'figure-lens';
+  lens.setAttribute('aria-hidden', 'true');
+  lens.hidden = true;
+  link.append(lens);
+  function hideLens() { lens.hidden = true; }
+  link.addEventListener('pointerleave', hideLens);
+  link.addEventListener('click', hideLens);
+  canMagnify.addEventListener('change', hideLens);
+  link.addEventListener('pointermove', event => {
+    if (!canMagnify.matches || event.pointerType !== 'mouse' || !image.naturalWidth) return;
+    const box = image.getBoundingClientRect();
+    const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+    const width = scale * image.naturalWidth;
+    const height = scale * image.naturalHeight;
+    const x = event.clientX - box.left - (box.width - width) / 2;
+    const y = event.clientY - box.top - (box.height - height) / 2;
+    if (x < 0 || x > width || y < 0 || y > height) return hideLens();
+    const area = link.getBoundingClientRect();
+    const diameter = Math.min(164, area.width, area.height);
+    const radius = diameter / 2;
+    lens.style.width = lens.style.height = diameter + 'px';
+    lens.style.left = Math.max(0, Math.min(area.width - diameter, event.clientX - area.left - radius)) + 'px';
+    lens.style.top = Math.max(0, Math.min(area.height - diameter, event.clientY - area.top - radius)) + 'px';
+    if (!lens.style.backgroundImage) lens.style.backgroundImage = 'url("' + link.href + '")';
+    lens.style.backgroundSize = (width * 2.5) + 'px ' + (height * 2.5) + 'px';
+    lens.style.backgroundPosition = (radius - x * 2.5) + 'px ' + (radius - y * 2.5) + 'px';
+    lens.hidden = false;
+  });
+});

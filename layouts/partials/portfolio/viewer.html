@@ -6,7 +6,7 @@
     <div class="frame-images{{ if gt (len $frame.images) 1 }} multi{{ end }}">
       {{ range $frame.images }}{{ $image := $page.Resources.GetMatch (printf "panels/%s" .file) }}
       {{ if not $image }}{{ errorf "Missing panel %s in %s" .file $page.File.Path }}{{ end }}
-      <div class="panel">{{ with .label }}<span>{{ . }}</span>{{ end }}<div class="panel-art{{ with $frame.focus }} focus-{{ . }}{{ end }}"><img src="{{ $image.RelPermalink }}" alt="{{ .alt }}"{{ if or $index (not $.home) }} loading="lazy"{{ end }}></div></div>
+      <div class="panel">{{ with .label }}<span>{{ . }}</span>{{ end }}<div class="panel-art{{ with $frame.focus }} focus-{{ . }}{{ end }}"><a class="panel-enlarge" href="{{ $image.RelPermalink }}" data-caption="{{ $frame.caption }}" aria-label="Enlarge {{ .alt }}"><img src="{{ $image.RelPermalink }}" alt="{{ .alt }}"{{ if or $index (not $.home) }} loading="lazy"{{ end }}></a></div></div>
       {{ end }}
     </div>
     <p class="frame-caption">{{ $frame.caption }}</p>
