@@ -178,12 +178,15 @@ document.querySelectorAll('.paper-story a.zoom, .paper-story a.panel-enlarge').f
   lens.setAttribute('aria-hidden', 'true');
   lens.hidden = true;
   link.append(lens);
+  let pointer;
   function hideLens() { lens.hidden = true; }
-  link.addEventListener('pointerleave', hideLens);
+  link.addEventListener('pointerleave', () => { pointer = null; hideLens(); });
   link.addEventListener('click', hideLens);
   canMagnify.addEventListener('change', hideLens);
-  link.addEventListener('pointermove', event => {
-    if (!canMagnify.matches || event.pointerType !== 'mouse' || !image.naturalWidth) return;
+  function positionLens(event) {
+    if (!canMagnify.matches || event.pointerType !== 'mouse') return;
+    pointer = event;
+    if (!image.naturalWidth) return;
     const box = image.getBoundingClientRect();
     const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
     const width = scale * image.naturalWidth;
@@ -201,5 +204,10 @@ document.querySelectorAll('.paper-story a.zoom, .paper-story a.panel-enlarge').f
     lens.style.backgroundSize = (width * 2.5) + 'px ' + (height * 2.5) + 'px';
     lens.style.backgroundPosition = (radius - x * 2.5) + 'px ' + (radius - y * 2.5) + 'px';
     lens.hidden = false;
+  }
+  link.addEventListener('pointerenter', positionLens);
+  link.addEventListener('pointermove', positionLens);
+  image.addEventListener('load', () => {
+    if (pointer && link.matches(':hover')) positionLens(pointer);
   });
 });
