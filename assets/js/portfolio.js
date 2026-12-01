@@ -122,7 +122,7 @@ document.querySelectorAll('[data-topic-browser]').forEach(browser => {
       pending = setTimeout(() => {
         select(button);
         if (papers.length > 1 && !reducedMotion.matches) {
-          rotation = setInterval(() => showPaper((current + 1) % papers.length), 5500);
+          rotation = setInterval(() => showPaper((current + 1) % papers.length), 3500);
         }
       }, 100);
     });
