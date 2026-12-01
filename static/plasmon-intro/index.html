@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imaging a graphene plasmon · Suheng Xu</title>
+<style>
+  *{box-sizing:border-box}
+  html{background:#f8f5ef;color:#28222c;color-scheme:light}
+  body{margin:0;font:16px/1.55 "Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  html.playing{overflow:hidden}
+  #name:focus{outline:none}
+  [hidden]{display:none!important}
+  .page{max-width:1190px;margin:auto;padding:0 clamp(20px,5.5vw,80px)}
+  header,footer{display:flex;justify-content:space-between;align-items:center;gap:20px}
+  header{min-height:67px;border-bottom:1px solid #d8d0cd;font-weight:600;letter-spacing:-.04em}
+  header a{font:12px ui-monospace,Menlo,monospace;color:#655b65;text-decoration:none}
+  main{min-height:calc(100svh - 121px);display:grid;grid-template-columns:1fr 1.1fr;align-content:center;align-items:center;gap:clamp(24px,5vw,76px);padding:42px 0}
+  .topic,footer,figcaption{font:11px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#655b65}
+  .topic{text-transform:uppercase;letter-spacing:.095em;color:#85385e}
+  h1{font:normal clamp(48px,6vw,90px)/1.12 "Iowan Old Style",Baskerville,Georgia,serif;letter-spacing:-.055em;margin:6px 0 16px}
+  p{margin:0 0 22px;max-width:44em}
+  button{background:none;border:1px solid #bdaeB5;border-radius:28px;color:#702c4d;min-height:42px;
+    padding:0 17px;font:14px "Helvetica Neue",Arial,sans-serif;cursor:pointer}
+  button:hover{background:#eee6e8}
+  :focus-visible{outline:2px solid #85385e;outline-offset:4px}
+  figure{margin:0}
+  figure img{width:100%;display:block}
+  figcaption{border-top:1px solid #d8d0cd;padding:10px 0;color:#49414b}
+  footer{border-top:1px solid #d8d0cd;min-height:53px}
+  @media(max-width:700px){main{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 0}
+    figure{max-width:480px}header{min-height:60px}h1{font-size:50px}p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="page" id="home">
+  <header><span>Suheng Xu</span><a href="https://physicsxsh.com/">physicsxsh.com ↗</a></header>
+  <main>
+    <section aria-labelledby="name"><div class="topic">About me</div><h1 id="name" tabindex="-1">Suheng Xu</h1>
+      <p>I am a PhD candidate in the Physics Department at Columbia University, working in experimental condensed-matter physics. I develop and apply advanced imaging approaches to visualize quasiparticles and collective excitations in space and time.</p>
+      <button id="replay" type="button" hidden>↻ &nbsp; Replay introduction</button>
+    </section>
+    <figure><img src="final-map.png" width="1280" height="820" style="height:auto" alt="Alternating red and blue fringes slope up and to the right. The graphene plasmon travels toward increasing position as delay increases."><figcaption>Graphene plasmon · Spacetime map</figcaption></figure>
+  </main>
+  <footer><span>Opening animation preview</span><span>Illustrative data</span></footer>
+</div>
+<plasmon-intro hidden></plasmon-intro>
+<script src="plasmon-intro.js"></script>
+<script>
+  const intro=document.querySelector('plasmon-intro');
+  const home=document.getElementById('home'), replay=document.getElementById('replay');
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  function play(){document.documentElement.classList.add('playing');home.inert=true;intro.start();}
+  function syncReplay(){replay.hidden=preference.matches;}
+  intro.addEventListener('plasmon-intro-end',({detail})=>{
+    document.documentElement.classList.remove('playing');home.inert=false;syncReplay();
+    if(detail.reason!=='reduced-motion') document.getElementById('name').focus({preventScroll:true});
+  });
+  preference.addEventListener('change',syncReplay);
+  replay.addEventListener('click',play);
+  play();
+</script>
+</body>
+</html>

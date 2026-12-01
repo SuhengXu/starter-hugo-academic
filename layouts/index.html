@@ -9,14 +9,25 @@
         {{ $portrait := .Fill "300x340 Center webp q90" }}
         <img src="{{ $portrait.RelPermalink }}" width="150" height="170" alt="">
       {{ end }}
-      <div><div class="eyebrow">About me</div><h1 id="intro-name">{{ $profile.Title }}</h1></div>
+      <div><div class="eyebrow">About me</div><h1 id="intro-name" tabindex="-1">{{ $profile.Title }}</h1></div>
     </div>
     {{ $profile.Content }}
-    <a class="text-link hero-about" href="{{ (site.GetPage "/about").RelPermalink }}">More about me →</a>
+    <div class="intro-actions">
+      <a class="text-link" href="{{ (site.GetPage "/about").RelPermalink }}">More about me →</a>
+      <button class="preview-toggle" id="play-opening" type="button" hidden>Watch opening film</button>
+    </div>
+    <figure class="opening-still">
+      <img src="{{ "plasmon-intro/final-map.png" | relURL }}" width="1280" height="820" loading="lazy" alt="Red and blue fringes slope upward to the right as the graphene plasmon travels with increasing delay.">
+      <figcaption>Illustrative spacetime map of a graphene plasmon</figcaption>
+    </figure>
   </div>
   {{ partial "portfolio/viewer" (dict "page" $dirac "home" true) }}
 </section>
 <section id="projects" aria-labelledby="research-heading"><div class="section-head"><h2 id="research-heading">Research topics</h2><span class="eyebrow">{{ len $papers }} works</span></div>{{ partial "portfolio/topics" . }}</section>
 <section id="publications" class="latest" aria-labelledby="recent-heading"><span id="featured"></span><div class="section-head"><h2 id="recent-heading">Recent publications</h2><a class="text-link" href="{{ (site.GetPage "/publication").RelPermalink }}">Full archive →</a></div>
 {{ range first 5 $papers.ByDate.Reverse }}<a class="recent-row" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time><span>{{ .Params.display_title | default .Title }}</span><span class="journal">{{ .Params.publication }}</span><span class="arrow" aria-hidden="true">↗</span></a>{{ end }}
-</section>{{ end }}
+</section>
+<dialog class="opening-dialog" aria-label="Imaging a graphene plasmon"><plasmon-intro hidden></plasmon-intro></dialog>
+<script defer src="{{ "plasmon-intro/plasmon-intro.js" | relURL }}"></script>
+{{ $opening := resources.Get "js/home-opening.js" | minify | fingerprint }}<script defer src="{{ $opening.RelPermalink }}"></script>
+{{ end }}
