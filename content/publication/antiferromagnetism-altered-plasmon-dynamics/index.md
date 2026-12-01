@@ -36,10 +36,9 @@ image:
 date: 2026-09-02T20:24:24Z
 
 summary: "At a graphene/NiPS₃ interface, the measured plasmon dispersion changes as antiferromagnetic order sets in."
-topic: "magneto"
+topic: "spacetime"
 display_title: "Plasmons across an antiferromagnetic transition"
 question: "How does nearby antiferromagnetic order affect a propagating graphene plasmon?"
 figure_caption: "Plasmon propagation is compared across the antiferromagnetic transition of the adjacent layer."
-also_topics: ["spacetime"]
 preprint: true
 ---
