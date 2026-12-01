@@ -1,9 +1,19 @@
 {{ define "main" }}
 {{ $papers := where site.RegularPages "Section" "publication" }}
 {{ $dirac := site.GetPage "/publication/electronic-interactions-in-dirac-fluids-visualized-by-nano-terahertz-spacetime-mapping" }}
-<section class="hero" id="about">
-  <div><div class="eyebrow">Columbia University · Physics</div><h1>Imaging quantum matter in <em>space and time.</em></h1>
-  <p>I use light to follow collective excitations through quantum materials and machine learning to read the patterns they leave behind.</p></div>
+{{ $profile := site.GetPage "/authors/admin" }}
+<section class="hero" id="about" aria-labelledby="intro-name">
+  <div>
+    <div class="hero-author">
+      {{ with $profile.Resources.GetMatch $profile.Params.avatar_filename }}
+        {{ $portrait := .Fill "300x340 Center webp q90" }}
+        <img src="{{ $portrait.RelPermalink }}" width="150" height="170" alt="">
+      {{ end }}
+      <div><div class="eyebrow">About me</div><h1 id="intro-name">{{ $profile.Title }}</h1></div>
+    </div>
+    {{ $profile.Content }}
+    <a class="text-link hero-about" href="{{ (site.GetPage "/about").RelPermalink }}">More about me →</a>
+  </div>
   {{ partial "portfolio/viewer" (dict "page" $dirac "home" true) }}
 </section>
 <section id="projects" aria-labelledby="research-heading"><div class="section-head"><h2 id="research-heading">Research topics</h2><span class="eyebrow">{{ len $papers }} works</span></div>{{ partial "portfolio/topics" . }}</section>

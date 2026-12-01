@@ -187,19 +187,32 @@ nav [aria-current] {
   padding:clamp(2.6rem,5.6vw,5.8rem) 0;
 }
 
-.hero h1 {
-  margin:.85rem 0 1.3rem;
-  max-width:12ch;
+.hero-author {
+  display:flex;
+  align-items:center;
+  gap:clamp(1rem,2.5vw,2rem);
+  margin-bottom:1.5rem;
 }
 
-.hero h1 em {
-  color:var(--accent);
-  font-weight:400;
+.hero-author img {
+  width:clamp(5.5rem,10vw,9.4rem);
+  height:auto;
+  border-radius:.4rem;
+}
+
+.hero-author h1 {
+  margin:.35rem 0 0;
+  font-size:clamp(2.4rem,5.2vw,5rem);
+}
+
+.hero-about {
+  display:inline-block;
+  margin-top:.85rem;
 }
 
 .hero>div>p {
   font-size:clamp(1rem,1.45vw,1.2rem);
-  max-width:39ch;
+  max-width:48ch;
 }
 
 .viewer {
@@ -725,9 +738,6 @@ dialog p {
   }
   .hero {
     gap:1.6rem;
-  }
-  .hero h1 {
-    max-width:15ch;
   }
   .hero>div>p {
     max-width:51ch;
