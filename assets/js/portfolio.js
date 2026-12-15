@@ -249,3 +249,36 @@ document.querySelectorAll('.paper-story a.zoom, .paper-story a.panel-enlarge').f
     if (pointer && link.matches(':hover')) positionLens(pointer);
   });
 });
+
+document.querySelectorAll('[data-film]').forEach(figure => {
+  const player = figure.querySelector('video');
+  const play = figure.querySelector('.film-play');
+  const chapters = figure.querySelector('.film-chapters');
+  if (!player.canPlayType('video/mp4')) return;
+  player.controls = false;
+  play.hidden = false;
+  function start(time) {
+    play.hidden = true;
+    player.controls = true;
+    if (time || player.currentTime) player.currentTime = time;
+    player.play().catch(() => { player.controls = true; });
+    player.focus({ preventScroll: true });
+  }
+  play.addEventListener('click', () => start(0));
+  const cues = [...figure.querySelectorAll('[data-at]')];
+  const buttons = [...figure.querySelectorAll('[data-time]')];
+  if (chapters) chapters.hidden = false;
+  buttons.forEach(button => button.addEventListener('click', () => start(Number(button.dataset.time))));
+  player.addEventListener('timeupdate', () => {
+    const t = player.currentTime;
+    cues.forEach((cue, i) => {
+      cue.hidden = t < Number(cue.dataset.at) || (i + 1 < cues.length && t >= Number(cues[i+1].dataset.at));
+    });
+    buttons.forEach((button, i) => {
+      const active = t >= Number(button.dataset.time) &&
+        (i + 1 === buttons.length || t < Number(buttons[i+1].dataset.time));
+      if (active) button.setAttribute('aria-current', 'time');
+      else button.removeAttribute('aria-current');
+    });
+  });
+});

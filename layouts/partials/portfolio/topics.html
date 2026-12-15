@@ -4,6 +4,7 @@
 {{ range $index, $topic := $topics }}
   {{ $papers := where $publications "Params.topic" (path.Base .File.Dir) }}
   {{ $lead := site.GetPage (printf "/publication/%s" .Params.lead) }}
+  {{ range first 1 (where $papers "Params.highlight" true) }}{{ $lead = . }}{{ end }}
   {{ $ordered := slice }}
   {{ if in $papers $lead }}{{ $ordered = $ordered | append $lead }}{{ end }}
   {{ range $papers }}{{ if ne . $lead }}{{ $ordered = $ordered | append . }}{{ end }}{{ end }}
@@ -29,7 +30,7 @@
       {{ range $i, $paper := $ordered }}
       <div class="preview-paper" {{ if $i }}hidden{{ end }}>
         {{ with .Resources.GetMatch "*eatured*" }}
-        <a class="zoom" href="{{ .RelPermalink }}" aria-label="Enlarge figure for {{ $paper.Title }}" data-caption="{{ $paper.Params.figure_caption | default $paper.Title }}">
+        <a class="zoom" href="{{ .RelPermalink }}" aria-label="Enlarge figure for {{ $paper.Title }}" data-caption="{{ with index site.Data.films $paper.File.ContentBaseName }}{{ .alt }}{{ else }}{{ $paper.Params.figure_caption | default $paper.Title }}{{ end }}">
           {{ partial "portfolio/image" (dict "page" $paper "size" "1200x740") }}<span aria-hidden="true">Enlarge ↗</span>
         </a>
         {{ end }}

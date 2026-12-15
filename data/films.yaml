@@ -1,0 +1,23 @@
+agentic-probe-of-hyperbolic-cavities:
+  subject: "AIDAA"
+  heading: "From theory to experiment"
+  method: "AIDAA’s theory and code agents modeled the fields above the crystal. They predicted that the scattered signal would fade at different rates as the laser frequency changed. Once researchers approved the test, the experiment agent tuned the laser and operated the microscope."
+  title: "How AI probes a hyperbolic cavity"
+  length: "0:19"
+  alt: "AIDAA controls an infrared laser and a rising microscope tip. A gold curve tracks the measured signal as the tip rises above hBN."
+  chapters:
+    - {time: 0, label: "AI theory"}
+    - {time: 6, label: "Instrument control"}
+    - {time: 10, label: "Measurement"}
+    - {time: 15, label: "Analysis"}
+  caption: "The moving waves illustrate vacuum field fluctuations. The microscope measures scattered infrared light. Both curves use the 1,580 cm⁻¹ data from Fig. 3b."
+  guide:
+    - "The central AI coordinates eight specialist agents. The highlighted icons identify the agents at work. Gold lines carry commands to the laser and microscope. The purple line returns the data for analysis."
+    - "The opening illustrates why shorter waves fade closer to the crystal. The motion represents fluctuating fields schematically. The film then follows one measurement at 1,580 cm⁻¹."
+    - "The gold curve shows the measured third-harmonic scattering amplitude. The purple curve compares its local logarithmic decay exponent with an off-band background. At this frequency the contrast peaks near 50 nm. Figure 2f compares the results across frequencies."
+  cues:
+    - {at: 0, text: "AIDAA’s AI agents model the fields above the crystal. The fluctuating waves are schematic."}
+    - {at: 3, text: "Short waves fade first. The agents predict that the decay rate will depend on laser frequency."}
+    - {at: 6, text: "A researcher approves the test. AIDAA tunes the infrared laser to 1,580 cm⁻¹ and directs the microscope to lift the tip."}
+    - {at: 10, text: "As the tip rises, AIDAA records less scattered light. The gold curve traces the measurement."}
+    - {at: 15, text: "AIDAA compares the decay with a background. At this frequency, the contrast peaks near 50 nm above the crystal."}

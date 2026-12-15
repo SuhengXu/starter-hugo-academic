@@ -14,6 +14,7 @@
     {{ $profile.Content }}
     <div class="intro-actions">
       <a class="text-link" href="{{ (site.GetPage "/about").RelPermalink }}">More about me →</a>
+      {{ if where $papers "Params.highlight" true }}<a class="text-link" href="#featured">Research highlight ↓</a>{{ end }}
       <button class="preview-toggle" id="play-opening" type="button" hidden>Watch opening film</button>
     </div>
     <figure class="opening-still">
@@ -23,8 +24,19 @@
   </div>
   {{ partial "portfolio/viewer" (dict "page" $dirac "home" true) }}
 </section>
+{{ range first 1 (where $papers.ByDate.Reverse "Params.highlight" true) }}
+<section id="featured" class="research-highlight" aria-labelledby="highlight-heading">
+  <div>
+    <p class="eyebrow">Research highlight · {{ with index site.Data.films .File.ContentBaseName }}{{ .subject }} · {{ end }}{{ .Date.Format "Jan 2006" }}{{ if .Params.preprint }} · Preprint{{ end }}</p>
+    <h2 id="highlight-heading"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    <p>{{ .Params.summary }}</p>
+    <a class="text-link" href="{{ .RelPermalink }}">Explore the study →</a>
+  </div>
+  {{ partial "portfolio/film" (dict "page" . "home" true) }}
+</section>
+{{ end }}
 <section id="projects" aria-labelledby="research-heading"><div class="section-head"><h2 id="research-heading">Research topics</h2><span class="eyebrow">{{ len $papers }} works</span></div>{{ partial "portfolio/topics" . }}</section>
-<section id="publications" class="latest" aria-labelledby="recent-heading"><span id="featured"></span><div class="section-head"><h2 id="recent-heading">Recent publications</h2><a class="text-link" href="{{ (site.GetPage "/publication").RelPermalink }}">Full archive →</a></div>
+<section id="publications" class="latest" aria-labelledby="recent-heading"><div class="section-head"><h2 id="recent-heading">Recent publications</h2><a class="text-link" href="{{ (site.GetPage "/publication").RelPermalink }}">Full archive →</a></div>
 {{ range first 5 $papers.ByDate.Reverse }}<a class="recent-row" href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time><span>{{ .Params.display_title | default .Title }}</span><span class="journal">{{ .Params.publication }}</span><span class="arrow" aria-hidden="true">↗</span></a>{{ end }}
 </section>
 <dialog class="opening-dialog" aria-label="Imaging a graphene plasmon"><plasmon-intro hidden></plasmon-intro></dialog>

@@ -1,0 +1,25 @@
+{{ $page := .page }}
+{{ $film := index site.Data.films $page.File.ContentBaseName }}
+{{ $video := $page.Resources.GetMatch $page.Params.movie.file }}
+{{ $poster := ($page.Resources.GetMatch "featured.*").Resize "1280x webp q90" }}
+<figure class="study-film" data-film>
+  <div class="film-stage">
+    <video controls playsinline preload="none" width="1600" height="900" aria-label="{{ $film.title }}" poster="{{ $poster.RelPermalink }}" src="{{ $video.RelPermalink }}"></video>
+    <button class="film-play" type="button" hidden aria-label="Play {{ $film.title }} ({{ $film.length }})">
+      <span><span aria-hidden="true">▶</span> Watch film · {{ $film.length }}</span>
+    </button>
+  </div>
+  {{ with $film }}
+  <div class="film-cues" aria-live="off">
+    {{ range .cues }}<p data-at="{{ .at }}" hidden>{{ .text }}</p>{{ end }}
+  </div>
+  {{ end }}
+  {{ if not .home }}
+  <div class="film-chapters" role="group" aria-label="Play from chapter" hidden>
+    {{ range $film.chapters }}<button type="button" data-time="{{ .time }}"><time>0:{{ printf "%02d" (int .time) }}</time> {{ .label }}</button>{{ end }}
+  </div>
+  <figcaption>{{ $film.caption }} <a href="{{ $page.Params.url_pdf }}#page=9">See Fig. 3 ↗</a> · <a download href="{{ $video.RelPermalink }}">Download MP4</a></figcaption>
+  {{ else }}
+  <figcaption><a href="{{ $page.RelPermalink }}#film">Film chapters and data sources →</a></figcaption>
+  {{ end }}
+</figure>
